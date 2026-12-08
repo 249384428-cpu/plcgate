@@ -48,9 +48,9 @@ dev = ["pytest>=8.0", "coverage>=7.4", "ruff>=0.6"]
 plcgate = "plcgate.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/OWNER/plcgate"
-Issues = "https://github.com/OWNER/plcgate/issues"
-Changelog = "https://github.com/OWNER/plcgate/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/249384428-cpu/plcgate"
+Issues = "https://github.com/249384428-cpu/plcgate/issues"
+Changelog = "https://github.com/249384428-cpu/plcgate/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

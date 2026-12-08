@@ -58,7 +58,7 @@ Modbus 协议本身没有认证、没有权限、没有审计。一个把 `write
 Python 3.10 以上，不需要别的：
 
 ```bash
-git clone https://github.com/OWNER/plcgate.git
+git clone https://github.com/249384428-cpu/plcgate.git
 cd plcgate
 python -m venv .venv
 .venv/Scripts/python -m pip install -e .        # Windows

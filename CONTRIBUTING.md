@@ -6,7 +6,7 @@ runtime dependencies, one test command.
 ## Set up
 
 ```bash
-git clone https://github.com/OWNER/plcgate.git
+git clone https://github.com/249384428-cpu/plcgate.git
 cd plcgate
 python -m venv .venv
 .venv/Scripts/python -m pip install -e ".[dev]"      # Windows

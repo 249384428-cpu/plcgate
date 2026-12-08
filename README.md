@@ -2,7 +2,7 @@
 
 **A safety gate between AI agents and industrial Modbus devices.**
 
-[![CI](https://github.com/OWNER/plcgate/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/plcgate/actions/workflows/ci.yml)
+[![CI](https://github.com/249384428-cpu/plcgate/actions/workflows/ci.yml/badge.svg)](https://github.com/249384428-cpu/plcgate/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Coverage](https://img.shields.io/badge/coverage-85%25-brightgreen)](docs/architecture.md)
@@ -79,7 +79,7 @@ run it.
 Python 3.10 or newer, nothing else:
 
 ```bash
-git clone https://github.com/OWNER/plcgate.git
+git clone https://github.com/249384428-cpu/plcgate.git
 cd plcgate
 python -m venv .venv
 .venv/Scripts/python -m pip install -e .        # Windows
