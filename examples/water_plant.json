@@ -1,6 +1,6 @@
 {
   "id": "water-plant",
-  "name": "Hainan demo water plant",
+  "name": "Demo water plant",
   "description": "Two Modbus TCP slaves: an intake pump station and a dosing skid.",
   "target": "tcp://127.0.0.1:15020",
   "units": [

@@ -19,7 +19,7 @@ plcgate tags --config examples/water_plant.json --json
 ```json
 {
   "id": "water-plant",
-  "name": "Hainan demo water plant",
+  "name": "Demo water plant",
   "description": "Two Modbus TCP slaves",
   "target": "tcp://127.0.0.1:15020",
   "units": [ ... ],
@@ -198,7 +198,7 @@ plcgate tags --config examples/water_plant.json
 ```
 
 ```
-water-plant: Hainan demo water plant (28 tags)
+water-plant: Demo water plant (28 tags)
   unit 1 Intake pump station
     pump1_run                coil[0] bool  (rw) Pump 1 contactor
     ...
