@@ -1,0 +1,68 @@
+name: Bug report
+description: Something in plcgate does not behave as documented
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not test against a plant you do not own. Use the simulator
+        (`plcgate serve --config examples/water_plant.json`) or a bench device.
+        Security problems go through SECURITY.md, not this form.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The actual behaviour, including the exact output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Commands, register map, policy and seed. Smallest possible.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: plcgate version
+      description: Output of `plcgate --version`
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version and OS
+      placeholder: 3.13.14 on Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem
+      options:
+        - Modbus codec or framing
+        - Simulator or fault injection
+        - Policy engine or audit log
+        - MCP bridge or tools
+        - CLI
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: I did not run this against a live plant
+          required: true
