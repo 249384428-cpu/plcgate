@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plcgate"
+version = "0.1.0"
+description = "Safety-gated MCP bridge for Modbus/PLC devices, with a built-in fault-injecting simulator"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "plcgate contributors" }]
+keywords = [
+  "modbus",
+  "plc",
+  "scada",
+  "mcp",
+  "model-context-protocol",
+  "industrial-automation",
+  "llm-agent",
+  "simulator",
+  "iec-61131",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Manufacturing",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Interface Engine/Protocol Translator",
+  "Topic :: System :: Hardware",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+serial = ["pyserial>=3.5"]
+yaml = ["PyYAML>=6.0"]
+dev = ["pytest>=8.0", "coverage>=7.4", "ruff>=0.6"]
+
+[project.scripts]
+plcgate = "plcgate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/OWNER/plcgate"
+Issues = "https://github.com/OWNER/plcgate/issues"
+Changelog = "https://github.com/OWNER/plcgate/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+plcgate = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501", "SIM108"]
+
+[tool.coverage.run]
+source = ["plcgate"]
+branch = true
