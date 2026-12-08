@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "plcgate-sim": {
+      "command": "python",
+      "args": [
+        "-m", "plcgate", "mcp",
+        "--config", "/absolute/path/to/plcgate/examples/water_plant.json",
+        "--simulate",
+        "--dynamics",
+        "--policy", "/absolute/path/to/plcgate/examples/water_plant.policy.json",
+        "--audit", "/absolute/path/to/plcgate/audit.jsonl",
+        "--actor", "cursor"
+      ]
+    }
+  }
+}
