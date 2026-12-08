@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+
+# Runtime artefacts produced by the examples / demo
+audit.jsonl
+*.audit.jsonl
+lockout.flag
+*.log
+
+# Local publishing notes
+PUBLISH.md
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
