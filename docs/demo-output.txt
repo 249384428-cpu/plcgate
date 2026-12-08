@@ -1,0 +1,30 @@
+plcgate 0.1.0 demo - real Modbus TCP, real policy, real audit
+
+[1/9] simulator: pump-station unit 1, 13 tags on 127.0.0.1:56627
+      framing MBAP, store 1 unit(s), audit D:\Temp\plcgate-demo-xycqz5tw\audit.jsonl
+[2/9] conformance over TCP
+      18 passed, 0 failed, 0 skipped in 0.029s
+[3/9] MCP handshake
+      protocol 2025-06-18, server 0.1.0, 9 tools
+[4/9] read tags through the policy engine
+      tank_level = 4.2 m  [input[0], raw [420], good]
+      pump_run = False  [coil[0], raw [0], good]
+      valve_open = False  [coil[1], raw [0], good]
+      flow_rate = 0 m3/h  [input[1], raw [0], good]
+[5/9] start the pump while the valve is closed
+      REFUSED (interlock_failed): valve_open is False, expected equals True: open the discharge valve before starting the pump
+        - interlocks: valve_open is False, expected equals True: open the discharge valve before starting the pump
+[6/9] open the valve: confirmation required, then executed
+      writing 'valve_open' needs an operator confirmation; retry with confirm=true
+      Ask the operator to approve writing valve_open=True, then call plc_write_tag again with confirm=true and confirm_token='v1.1796698349.8e4e3e10b1a8e2bde65912f196b404a9'.
+      valve_open = True (was False) [coil[1] raw [1]] verified
+[7/9] pump start now that the interlock holds
+      pump_run = True (was False) [coil[0] raw [1]] verified
+[8/9] try to write a read-only tag
+      REFUSED (tag_read_only): tag 'tank_level' lives in the read-only input area
+        - tag_writable: input[0]
+[9/9] verify the audit chain
+      6 entries verified (6 entries)
+
+done: 18/18 conformance checks, 149 Modbus requests, 6 audit entries, 0 failure(s)
+elapsed: 0.12s

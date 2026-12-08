@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: py${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Tests (unittest, no extra plugins needed)
+        run: python -m unittest discover -s tests -v
+      - name: Tests (pytest)
+        run: python -m pytest -q
+      - name: Lint
+        run: ruff check src tests
+      - name: Self check
+        run: python -m plcgate doctor
+      - name: End to end demo
+        run: python -m plcgate demo
+
+  coverage:
+    name: coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - run: python -m coverage run -m pytest -q
+      - name: Coverage gate
+        run: |
+          python -m coverage report --fail-under=80 --omit="src/plcgate/__main__.py"
+
+  package:
+    name: install the wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+      - name: Run from the installed package, outside the source tree
+        working-directory: /tmp
+        run: |
+          plcgate --version
+          plcgate demo
+          plcgate doctor

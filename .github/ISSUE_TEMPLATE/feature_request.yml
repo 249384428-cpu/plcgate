@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a capability, a policy rule or a protocol feature
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that plcgate makes hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: A tool, a policy field, a function code, a transport?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which surface would change
+      options:
+        - Policy schema
+        - MCP tools or resources
+        - Register map schema
+        - Modbus protocol support
+        - CLI
+        - Documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This can be done without adding a runtime dependency
+        - label: This does not weaken the fail-closed default
