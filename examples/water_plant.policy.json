@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "mode": "enforce",
+  "audit": {
+    "reads": false
+  },
+  "lockout_file": "lockout.flag",
+  "devices": {
+    "water-plant": {
+      "units": [1, 2],
+      "read": {
+        "areas": ["coil", "discrete", "holding", "input"],
+        "max_count": 125,
+        "max_tags": 64
+      },
+      "write": {
+        "allow": [
+          "pump1_run",
+          "pump2_run",
+          "discharge_valve",
+          "inlet_valve",
+          "level_setpoint",
+          "pressure_setpoint",
+          "max_speed",
+          "pump_mode",
+          "dosing_pump_run",
+          "dose_setpoint",
+          "dose_mode"
+        ],
+        "deny": ["*_reset", "emergency_stop", "alarm_horn"],
+        "require_confirm": true,
+        "max_registers": 4,
+        "rate_limit": { "count": 5, "per_seconds": 30 },
+        "limits": {
+          "level_setpoint": { "min": 0.5, "max": 6.0 },
+          "pressure_setpoint": { "min": 0.0, "max": 6.0 },
+          "max_speed": { "min": 0.0, "max": 100.0 },
+          "pump_mode": { "values": [0, 1, 2] },
+          "dose_setpoint": { "min": 0.0, "max": 50.0 },
+          "dose_mode": { "values": [0, 1, 2] }
+        }
+      },
+      "interlocks": [
+        {
+          "writing": ["pump1_run", "pump2_run"],
+          "require_tag": "inlet_valve",
+          "op": "equals",
+          "value": true,
+          "message": "open the inlet valve before starting a pump"
+        },
+        {
+          "writing": ["pump1_run", "pump2_run"],
+          "require_tag": "emergency_stop",
+          "op": "equals",
+          "value": false,
+          "message": "the emergency stop is latched, reset it on site"
+        },
+        {
+          "writing": ["dosing_pump_run"],
+          "require_tag": "dose_setpoint",
+          "op": "gte",
+          "value": 0.5,
+          "message": "set a dose above 0.5 L/h before starting the dosing pump"
+        }
+      ]
+    }
+  }
+}

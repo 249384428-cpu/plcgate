@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "plcgate": {
+      "command": "plcgate",
+      "args": [
+        "mcp",
+        "--config", "/absolute/path/to/plcgate/examples/water_plant.json",
+        "--target", "tcp://127.0.0.1:15020",
+        "--policy", "/absolute/path/to/plcgate/examples/water_plant.policy.json",
+        "--audit", "/absolute/path/to/plcgate/audit.jsonl",
+        "--lockout-file", "/absolute/path/to/plcgate/lockout.flag",
+        "--actor", "claude-desktop"
+      ]
+    }
+  }
+}

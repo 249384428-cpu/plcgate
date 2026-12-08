@@ -1,0 +1,31 @@
+{
+  "seed": 20261208,
+  "rules": [
+    {
+      "name": "noisy-read-path",
+      "action": "drop",
+      "function": 3,
+      "probability": 0.05
+    },
+    {
+      "name": "slow-hmi-link",
+      "action": "delay",
+      "delay_ms": 25,
+      "probability": 0.03
+    },
+    {
+      "name": "busy-dosing-skid",
+      "action": "exception",
+      "unit": 2,
+      "function": 16,
+      "code": 6,
+      "every": 20
+    },
+    {
+      "name": "crc-trouble",
+      "action": "corrupt",
+      "function": 4,
+      "probability": 0.01
+    }
+  ]
+}

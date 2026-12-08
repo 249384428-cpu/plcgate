@@ -1,0 +1,176 @@
+{
+  "id": "water-plant",
+  "name": "Hainan demo water plant",
+  "description": "Two Modbus TCP slaves: an intake pump station and a dosing skid.",
+  "target": "tcp://127.0.0.1:15020",
+  "units": [
+    {
+      "id": 1,
+      "name": "Intake pump station",
+      "tags": [
+        { "name": "pump1_run", "area": "coil", "address": 0, "description": "Pump 1 contactor" },
+        { "name": "pump2_run", "area": "coil", "address": 1, "description": "Pump 2 contactor" },
+        { "name": "discharge_valve", "area": "coil", "address": 2, "description": "Discharge valve open" },
+        { "name": "inlet_valve", "area": "coil", "address": 3, "description": "Inlet valve open" },
+        { "name": "alarm_horn", "area": "coil", "address": 4, "description": "Audible alarm" },
+        { "name": "pump1_reset", "area": "coil", "address": 5, "description": "Pump 1 fault reset" },
+        { "name": "pump2_reset", "area": "coil", "address": 6, "description": "Pump 2 fault reset" },
+        { "name": "pump1_healthy", "area": "discrete", "address": 0 },
+        { "name": "pump2_healthy", "area": "discrete", "address": 1 },
+        { "name": "emergency_stop", "area": "discrete", "address": 2, "description": "E-stop is latched" },
+        {
+          "name": "level_setpoint",
+          "area": "holding",
+          "address": 100,
+          "type": "uint16",
+          "scale": 0.01,
+          "offset": 0.0,
+          "unit": "m",
+          "min": 0.5,
+          "max": 6.0,
+          "description": "Tank level target"
+        },
+        {
+          "name": "pressure_setpoint",
+          "area": "holding",
+          "address": 101,
+          "type": "uint16",
+          "scale": 0.01,
+          "unit": "bar",
+          "min": 0.0,
+          "max": 6.0
+        },
+        {
+          "name": "pump_mode",
+          "area": "holding",
+          "address": 102,
+          "type": "uint16",
+          "description": "0=manual 1=auto 2=remote"
+        },
+        {
+          "name": "max_speed",
+          "area": "holding",
+          "address": 103,
+          "type": "uint16",
+          "scale": 0.1,
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "tank_level",
+          "area": "input",
+          "address": 0,
+          "type": "uint16",
+          "scale": 0.01,
+          "unit": "m"
+        },
+        {
+          "name": "suction_pressure",
+          "area": "input",
+          "address": 1,
+          "type": "uint16",
+          "scale": 0.01,
+          "unit": "bar"
+        },
+        {
+          "name": "discharge_pressure",
+          "area": "input",
+          "address": 2,
+          "type": "uint16",
+          "scale": 0.01,
+          "unit": "bar"
+        },
+        {
+          "name": "flow_rate",
+          "area": "input",
+          "address": 3,
+          "type": "uint16",
+          "scale": 0.1,
+          "unit": "m3/h"
+        },
+        {
+          "name": "motor_current",
+          "area": "input",
+          "address": 4,
+          "type": "uint16",
+          "scale": 0.01,
+          "unit": "A"
+        },
+        {
+          "name": "energy_total",
+          "area": "input",
+          "address": 5,
+          "type": "uint32",
+          "unit": "kWh"
+        },
+        {
+          "name": "water_temperature",
+          "area": "input",
+          "address": 7,
+          "type": "float32",
+          "unit": "C"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Dosing skid",
+      "tags": [
+        { "name": "dosing_pump_run", "area": "coil", "address": 0 },
+        { "name": "agitator_run", "area": "coil", "address": 1 },
+        {
+          "name": "dose_setpoint",
+          "area": "holding",
+          "address": 100,
+          "type": "uint16",
+          "scale": 0.01,
+          "unit": "L/h",
+          "min": 0.0,
+          "max": 50.0
+        },
+        {
+          "name": "dose_mode",
+          "area": "holding",
+          "address": 101,
+          "type": "uint16",
+          "description": "0=off 1=proportional 2=constant"
+        },
+        {
+          "name": "ph_value",
+          "area": "input",
+          "address": 0,
+          "type": "uint16",
+          "scale": 0.01,
+          "unit": "pH"
+        },
+        {
+          "name": "turbidity",
+          "area": "input",
+          "address": 1,
+          "type": "uint16",
+          "scale": 0.1,
+          "unit": "NTU"
+        },
+        {
+          "name": "dose_total",
+          "area": "input",
+          "address": 3,
+          "type": "uint32",
+          "unit": "L"
+        }
+      ]
+    }
+  ],
+  "simulation": {
+    "interval_ms": 500,
+    "patterns": [
+      { "unit": 1, "area": "input", "address": 0, "kind": "sine", "min": 250, "max": 550, "period_s": 300 },
+      { "unit": 1, "area": "input", "address": 1, "kind": "sine", "min": 150, "max": 250, "period_s": 90 },
+      { "unit": 1, "area": "input", "address": 3, "kind": "triangle", "min": 0, "max": 800, "period_s": 120 },
+      { "unit": 1, "area": "input", "address": 4, "kind": "sine", "min": 300, "max": 1200, "period_s": 60 },
+      { "unit": 2, "area": "input", "address": 0, "kind": "sine", "min": 680, "max": 740, "period_s": 180 },
+      { "unit": 2, "area": "input", "address": 1, "kind": "random_walk", "min": 20, "max": 200, "step": 8 }
+    ]
+  }
+}
