@@ -46,4 +46,4 @@ First public release.
 - Policy is loaded at start-up, no hot reload.
 - One process per audit file.
 
-[0.1.0]: https://github.com/OWNER/plcgate/releases/tag/v0.1.0
+[0.1.0]: https://github.com/249384428-cpu/plcgate/releases/tag/v0.1.0
